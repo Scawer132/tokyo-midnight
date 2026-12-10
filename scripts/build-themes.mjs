@@ -35,26 +35,27 @@ function mergeZedSyntax(base, ...overrides) {
   return result;
 }
 
-// VS Code 的 no-italics 变体：从基准主题移除 italic，并丢弃因此变空的规则。
-function withoutItalicStyle(style) {
-  if (!style || style.fontStyle === undefined) return style;
+// 从样式对象中移除 italic，保留其余字体样式；key 为 fontStyle 或 font_style。
+function stripItalic(style, key) {
+  if (!style || style[key] === undefined) return style;
   const next = { ...style };
-  const parts = String(next.fontStyle).split(/\s+/).filter((word) => word && word !== 'italic');
-  if (parts.length) next.fontStyle = parts.join(' ');
-  else delete next.fontStyle;
+  const parts = String(next[key]).split(/\s+/).filter((word) => word && word !== 'italic');
+  if (parts.length) next[key] = parts.join(' ');
+  else delete next[key];
   return next;
 }
 
+// VS Code 的 no-italics 变体：从基准主题移除 italic，并丢弃因此变空的规则。
 function withoutItalic(theme) {
   const next = clone(theme);
   next.semanticTokenColors = Object.fromEntries(
     Object.entries(next.semanticTokenColors ?? {}).flatMap(([key, style]) => {
-      const stripped = withoutItalicStyle(style);
+      const stripped = stripItalic(style, 'fontStyle');
       return Object.keys(stripped).length ? [[key, stripped]] : [];
     })
   );
   next.tokenColors = (next.tokenColors ?? [])
-    .map((token) => ({ ...token, settings: withoutItalicStyle(token.settings) }))
+    .map((token) => ({ ...token, settings: stripItalic(token.settings, 'fontStyle') }))
     .filter((token) => Object.keys(token.settings).length > 0);
   return next;
 }
@@ -62,11 +63,8 @@ function withoutItalic(theme) {
 // Zed 的 no-italics 变体：仅从模板移除 italic，颜色与其他样式保持不变。
 function withoutZedItalic(style) {
   const next = clone(style);
-  for (const value of Object.values(next.syntax ?? {})) {
-    if (!value || value.font_style === undefined) continue;
-    const parts = String(value.font_style).split(/\s+/).filter((word) => word && word !== 'italic');
-    if (parts.length) value.font_style = parts.join(' ');
-    else delete value.font_style;
+  for (const [key, value] of Object.entries(next.syntax ?? {})) {
+    next.syntax[key] = stripItalic(value, 'font_style');
   }
   return next;
 }
