@@ -35,6 +35,7 @@
     "id": "tokyo-midnight",
     "displayName": "Tokyo Midnight",
     "schemaVersion": 1,
-    "baseline": "styles/zed-template.json"
+    "baseline": "styles/zed-template.json",
+    "overrides": "styles/zed-overrides.json"
   }
 }

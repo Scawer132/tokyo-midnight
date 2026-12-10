@@ -16,75 +16,13 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 const meta = JSON.parse(readText('theme.json'));
 const baseline = JSON.parse(readText(meta.baseline));
 const zedTemplate = JSON.parse(readText(meta.zed.baseline));
-
-// 面板配色统一：除顶部标题栏与底部状态栏保留 #101014 作为上下边框外，
-// 其余面板与编辑区统一为 #14141b（VS Code 的 input.background / dropdown.background）。
-const ZED_BACKGROUND_OVERRIDES = {
-  background: '#14141b',
-  'editor.background': '#14141b',
-  'editor.gutter.background': '#14141b',
-  'surface.background': '#14141b',
-  'panel.background': '#14141b',
-  'elevated_surface.background': '#14141b',
-  'tab_bar.background': '#14141b',
-  'terminal.background': '#14141b',
-  'tab.active_background': '#14141b',
-  'tab.inactive_background': '#14141b',
-  'editor.subheader.background': '#14141b',
-  'editor.document_highlight.bracket_background': '#14141b',
-  'toolbar.background': '#14141b',
-  'error.background': '#14141b',
-  'warning.background': '#14141b',
-  'info.background': '#14141b',
-  'hint.background': '#14141b',
-  'success.background': '#14141b',
-  'created.background': '#14141b',
-  'deleted.background': '#14141b',
-  'title_bar.background': '#101014',
-  'status_bar.background': '#101014',
-};
-
-// 结构边框统一为 #545c7e（Tokyo Night 色阶，比 VS Code menu.border 的 #737aa2 暗一档）。
-// 诊断与 Git 状态边框（error.border 等）保留模板语义色，不做统一。
-// border.transparent 保持透明以隐藏标签激活指示线。
-const ZED_BORDER_OVERRIDES = {
-  border: '#545c7e',
-  'border.disabled': '#545c7e',
-  'border.focused': '#545c7e',
-  'border.selected': '#545c7e',
-  'border.transparent': '#0a0a0d00',
-  'border.variant': '#545c7e',
-  'panel.focused_border': '#545c7e',
-  'pane.focused_border': '#545c7e',
-  'pane_group.border': '#545c7e',
-  'drop_target.border': '#545c7e',
-};
-
-// Zed 的 Markdown 高亮依赖这些捕获名；模板只覆盖代码类捕获，需按 VS Code 基准补齐。
-const ZED_MARKDOWN_SYNTAX = {
-  title: { color: '#7aa2f7', font_weight: 700 },
-  emphasis: { color: '#c0caf5', font_style: 'italic' },
-  'emphasis.strong': { color: '#c0caf5', font_weight: 700 },
-  link_text: { color: '#73daca' },
-  link_uri: { color: '#73daca' },
-  'text.literal': { color: '#bb9af7' },
-  embedded: { color: '#89ddff' },
-};
-
-// 按 VS Code 基准补齐斜体：Zed 没有 keyword.control / storage.modifier 等细粒度捕获，
-// 用最接近的 keyword、attribute、parameter 承载。`hint` 是 LSP inlay hints 的样式入口，
-// 因此行内类型推断提示也会变成斜体。
-const ZED_ITALIC_SYNTAX = {
-  comment: { font_style: 'italic' },
-  'comment.doc': { color: '#5a638c', font_style: 'italic' },
-  keyword: { font_style: 'italic' },
-  'keyword.import': { font_style: 'italic' },
-  attribute: { color: '#bb9af7', font_style: 'italic' },
-  parameter: { font_style: 'italic' },
-  'variable.parameter': { font_style: 'italic' },
-  hint: { color: '#0da0ba', font_style: 'italic' },
-  'emphasis.strong': { font_style: 'italic' },
-};
+const zedOverrides = JSON.parse(readText(meta.zed.overrides));
+const {
+  background: ZED_BACKGROUND_OVERRIDES,
+  border: ZED_BORDER_OVERRIDES,
+  markdownSyntax: ZED_MARKDOWN_SYNTAX,
+  italicSyntax: ZED_ITALIC_SYNTAX,
+} = zedOverrides;
 
 // 合并语法样式时保留模板已有颜色和其他属性，只覆盖显式给出的字段。
 function mergeZedSyntax(base, ...overrides) {

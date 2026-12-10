@@ -1,0 +1,58 @@
+{
+  "background": {
+    "background": "#14141b",
+    "editor.background": "#14141b",
+    "editor.gutter.background": "#14141b",
+    "surface.background": "#14141b",
+    "panel.background": "#14141b",
+    "elevated_surface.background": "#14141b",
+    "tab_bar.background": "#14141b",
+    "terminal.background": "#14141b",
+    "tab.active_background": "#14141b",
+    "tab.inactive_background": "#14141b",
+    "editor.subheader.background": "#14141b",
+    "editor.document_highlight.bracket_background": "#14141b",
+    "toolbar.background": "#14141b",
+    "error.background": "#14141b",
+    "warning.background": "#14141b",
+    "info.background": "#14141b",
+    "hint.background": "#14141b",
+    "success.background": "#14141b",
+    "created.background": "#14141b",
+    "deleted.background": "#14141b",
+    "title_bar.background": "#101014",
+    "status_bar.background": "#101014"
+  },
+  "border": {
+    "border": "#545c7e",
+    "border.disabled": "#545c7e",
+    "border.focused": "#545c7e",
+    "border.selected": "#545c7e",
+    "border.transparent": "#0a0a0d00",
+    "border.variant": "#545c7e",
+    "panel.focused_border": "#545c7e",
+    "pane.focused_border": "#545c7e",
+    "pane_group.border": "#545c7e",
+    "drop_target.border": "#545c7e"
+  },
+  "markdownSyntax": {
+    "title": { "color": "#7aa2f7", "font_weight": 700 },
+    "emphasis": { "color": "#c0caf5", "font_style": "italic" },
+    "emphasis.strong": { "color": "#c0caf5", "font_weight": 700 },
+    "link_text": { "color": "#73daca" },
+    "link_uri": { "color": "#73daca" },
+    "text.literal": { "color": "#bb9af7" },
+    "embedded": { "color": "#89ddff" }
+  },
+  "italicSyntax": {
+    "comment": { "font_style": "italic" },
+    "comment.doc": { "color": "#5a638c", "font_style": "italic" },
+    "keyword": { "font_style": "italic" },
+    "keyword.import": { "font_style": "italic" },
+    "attribute": { "color": "#bb9af7", "font_style": "italic" },
+    "parameter": { "font_style": "italic" },
+    "variable.parameter": { "font_style": "italic" },
+    "hint": { "color": "#0da0ba", "font_style": "italic" },
+    "emphasis.strong": { "font_style": "italic" }
+  }
+}
