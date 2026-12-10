@@ -70,7 +70,7 @@ function withoutZedItalic(style) {
 }
 
 // 1. VS Code 主题变体
-const vscodeThemes = meta.vscode.variants.map((variant) => {
+const vscodeThemes = meta.variants.map((variant) => {
   const theme = variant.italic ? clone(baseline) : withoutItalic(baseline);
   theme.name = variant.label;
   writeJson(`vscode/themes/${variant.file}`, theme);
@@ -102,11 +102,11 @@ const zedStyleWithSyntax = {
   ...zedBase.style,
   syntax: mergeZedSyntax(zedBase.style.syntax, ZED_MARKDOWN_SYNTAX, ZED_ITALIC_SYNTAX),
 };
-writeJson('zed/themes/tokyo-midnight.json', {
+writeJson(`zed/themes/${meta.zed.themeFile}`, {
   $schema: 'https://zed.dev/schema/themes/v0.2.0.json',
   name: meta.zed.displayName,
   author: meta.author,
-  themes: meta.vscode.variants.map((variant) => {
+  themes: meta.variants.map((variant) => {
     const style = variant.italic ? clone(zedStyleWithSyntax) : withoutZedItalic(zedStyleWithSyntax);
     return {
       name: variant.label,
@@ -132,4 +132,4 @@ writeText(
   ].join('\n')
 );
 
-console.log(`已生成 ${vscodeThemes.length} 个 VS Code 主题、1 个 Zed 主题族（2 个变体）。`);
+console.log(`已生成 ${vscodeThemes.length} 个 VS Code 主题、1 个 Zed 主题族（${meta.variants.length} 个变体）。`);

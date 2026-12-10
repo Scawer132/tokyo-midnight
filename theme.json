@@ -11,24 +11,24 @@
   "license": "MIT",
   "repository": "https://github.com/Scawer132/vscode-tokyo-midnight.git",
   "baseline": "styles/tokyo-midnight.json",
+  "variants": [
+    {
+      "label": "tokyo midnight",
+      "file": "tokyo-midnight-color-theme.json",
+      "italic": true
+    },
+    {
+      "label": "tokyo midnight (no italics)",
+      "file": "tokyo-midnight-no-italic-color-theme.json",
+      "italic": false
+    }
+  ],
   "vscode": {
     "engines": {
       "vscode": "^1.67.0"
     },
     "categories": [
       "Themes"
-    ],
-    "variants": [
-      {
-        "label": "tokyo midnight",
-        "file": "tokyo-midnight-color-theme.json",
-        "italic": true
-      },
-      {
-        "label": "tokyo midnight (no italics)",
-        "file": "tokyo-midnight-no-italic-color-theme.json",
-        "italic": false
-      }
     ]
   },
   "zed": {
@@ -36,6 +36,7 @@
     "displayName": "Tokyo Midnight",
     "schemaVersion": 1,
     "baseline": "styles/zed-template.json",
-    "overrides": "styles/zed-overrides.json"
+    "overrides": "styles/zed-overrides.json",
+    "themeFile": "tokyo-midnight.json"
   }
 }
