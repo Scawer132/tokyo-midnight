@@ -17,9 +17,9 @@
         "text.placeholder": "#787c998A",
         "text.disabled": "#a9b1d680",
         "text.accent": "#737aa2",
-        "border": "#737aa2",
-        "border.variant": "#737aa2",
-        "border.focused": "#737aa2",
+        "border": "#545c7e",
+        "border.variant": "#545c7e",
+        "border.focused": "#545c7e",
         "border.transparent": "#0a0a0d00",
         "element.background": "#3d59a1dd",
         "element.hover": "#1e202eaa",
@@ -101,8 +101,8 @@
         "renamed.border": "#449dab",
         "ignored": "#424450",
         "ignored.border": "#424450",
-        "pane.focused_border": "#737aa2",
-        "pane_group.border": "#737aa2",
+        "pane.focused_border": "#545c7e",
+        "pane_group.border": "#545c7e",
         "panel.indent_guide": "#1e202e",
         "panel.indent_guide_active": "#363b54",
         "status_bar.background": "#101014",
@@ -253,10 +253,10 @@
             "font_style": "italic"
           }
         },
-        "border.disabled": "#737aa2",
-        "border.selected": "#737aa2",
-        "panel.focused_border": "#737aa2",
-        "drop_target.border": "#737aa2"
+        "border.disabled": "#545c7e",
+        "border.selected": "#545c7e",
+        "panel.focused_border": "#545c7e",
+        "drop_target.border": "#545c7e"
       }
     },
     {
@@ -273,9 +273,9 @@
         "text.placeholder": "#787c998A",
         "text.disabled": "#a9b1d680",
         "text.accent": "#737aa2",
-        "border": "#737aa2",
-        "border.variant": "#737aa2",
-        "border.focused": "#737aa2",
+        "border": "#545c7e",
+        "border.variant": "#545c7e",
+        "border.focused": "#545c7e",
         "border.transparent": "#0a0a0d00",
         "element.background": "#3d59a1dd",
         "element.hover": "#1e202eaa",
@@ -357,8 +357,8 @@
         "renamed.border": "#449dab",
         "ignored": "#424450",
         "ignored.border": "#424450",
-        "pane.focused_border": "#737aa2",
-        "pane_group.border": "#737aa2",
+        "pane.focused_border": "#545c7e",
+        "pane_group.border": "#545c7e",
         "panel.indent_guide": "#1e202e",
         "panel.indent_guide_active": "#363b54",
         "status_bar.background": "#101014",
@@ -499,10 +499,10 @@
             "color": "#0da0ba"
           }
         },
-        "border.disabled": "#737aa2",
-        "border.selected": "#737aa2",
-        "panel.focused_border": "#737aa2",
-        "drop_target.border": "#737aa2"
+        "border.disabled": "#545c7e",
+        "border.selected": "#545c7e",
+        "panel.focused_border": "#545c7e",
+        "drop_target.border": "#545c7e"
       }
     }
   ]

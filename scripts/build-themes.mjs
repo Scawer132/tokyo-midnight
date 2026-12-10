@@ -44,20 +44,20 @@ const ZED_BACKGROUND_OVERRIDES = {
   'status_bar.background': '#101014',
 };
 
-// 结构边框统一为 #737aa2（VS Code 的 menu.border / dropdown.border / widget.border）。
+// 结构边框统一为 #545c7e（Tokyo Night 色阶，比 VS Code menu.border 的 #737aa2 暗一档）。
 // 诊断与 Git 状态边框（error.border 等）保留模板语义色，不做统一。
 // border.transparent 保持透明以隐藏标签激活指示线。
 const ZED_BORDER_OVERRIDES = {
-  border: '#737aa2',
-  'border.disabled': '#737aa2',
-  'border.focused': '#737aa2',
-  'border.selected': '#737aa2',
+  border: '#545c7e',
+  'border.disabled': '#545c7e',
+  'border.focused': '#545c7e',
+  'border.selected': '#545c7e',
   'border.transparent': '#0a0a0d00',
-  'border.variant': '#737aa2',
-  'panel.focused_border': '#737aa2',
-  'pane.focused_border': '#737aa2',
-  'pane_group.border': '#737aa2',
-  'drop_target.border': '#737aa2',
+  'border.variant': '#545c7e',
+  'panel.focused_border': '#545c7e',
+  'pane.focused_border': '#545c7e',
+  'pane_group.border': '#545c7e',
+  'drop_target.border': '#545c7e',
 };
 
 // Zed 的 Markdown 高亮依赖这些捕获名；模板只覆盖代码类捕获，需按 VS Code 基准补齐。
