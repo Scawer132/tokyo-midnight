@@ -1,6 +1,6 @@
 # Tokyo Midnight for Zed
 
-基于已安装 Tokyo Night Dark 插件配色的 Zed 深色主题：面板背景统一为 `#14141b`，顶部标题栏与底部状态栏保留 `#101014`；结构边框统一为 `#545c7e`，诊断与 Git 状态边框保留模板语义色。样式基准为仓库根目录的 `styles/zed-template.json`，覆盖定义在 `scripts/build-themes.mjs` 的 `ZED_BACKGROUND_OVERRIDES` 与 `ZED_BORDER_OVERRIDES`，`ZED_MARKDOWN_SYNTAX` 补齐模板缺失的 Markdown 语法捕获，`ZED_ITALIC_SYNTAX` 按 VS Code 基准配置斜体，其中 `hint` 同时用于 LSP 行内类型推断提示。
+基于已安装 Tokyo Night Dark 插件语法配色的 Zed 深色主题：面板背景统一为 `#14141b`，顶部标题栏与底部状态栏保留 `#101014`；结构边框统一为 `#545c7e`，诊断与 Git 状态边框保留模板语义色。样式基准为仓库根目录的 `styles/zed-template.json`，背景、边框及语法覆盖集中在 `styles/zed-overrides.json`：补齐模板缺失的 Markdown 语法捕获，按 VS Code 基准配置斜体，其中 `hint` 同时用于 LSP 行内类型推断提示。
 
 ## 本地安装
 
@@ -23,4 +23,4 @@ Zed 的语法捕获比 VS Code 的作用域粗：控制流/存储修饰符等落
 
 ## 说明
 
-`extension.toml` 与 `themes/tokyo-midnight.json` 由仓库根目录的 `scripts/build-themes.mjs` 生成，请勿直接修改；配色请改 `styles/zed-template.json`，再重新生成。
+`extension.toml` 与 `themes/tokyo-midnight.json` 由仓库根目录的 `scripts/build-themes.mjs` 生成，请勿直接修改。模板配色改 `styles/zed-template.json`，覆盖项（背景、边框、Markdown 与斜体）改 `styles/zed-overrides.json`，再重新生成。

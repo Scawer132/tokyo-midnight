@@ -31,7 +31,7 @@ code --install-extension tokyo-midnight-0.1.0.vsix
 
 ## 说明
 
-本扩展的清单、主题文件与 README 均由仓库根目录的 `scripts/build-themes.mjs` 生成，请勿直接修改这些产物。样式基准位于 `styles/tokyo-midnight.json`。
+本扩展的清单与主题文件由仓库根目录的 `scripts/build-themes.mjs` 生成，请勿直接修改；本 README 由人工维护。样式基准位于 `styles/tokyo-midnight.json`。
 
 ## 许可证
 
