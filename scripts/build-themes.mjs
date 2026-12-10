@@ -35,6 +35,14 @@ const ZED_BACKGROUND_OVERRIDES = {
   'tab.inactive_background': '#101014',
   'editor.subheader.background': '#101014',
   'editor.document_highlight.bracket_background': '#101014',
+  'toolbar.background': '#101014',
+  'error.background': '#101014',
+  'warning.background': '#101014',
+  'info.background': '#101014',
+  'hint.background': '#101014',
+  'success.background': '#101014',
+  'created.background': '#101014',
+  'deleted.background': '#101014',
 };
 
 // 参考 nvim-nightfox 的分层边框结构，并按 VS Code 基准提亮菜单/浮层边框。
