@@ -325,6 +325,7 @@
     "menu.selectionForeground": "#a9b1d6",
     "menu.selectionBackground": "#1e202e",
     "menu.separatorBackground": "#101014",
+    "menu.border": "#737aa2",
     "editorWidget.border": "#737aa2",
     "widget.border": "#737aa2",
     "surface.border": "#3b4261",
