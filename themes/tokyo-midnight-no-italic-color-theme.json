@@ -330,7 +330,11 @@
     "widget.border": "#737aa2",
     "surface.border": "#3b4261",
     "menu.selectionBorder": "#737aa2",
-    "dropdown.border": "#737aa2"
+    "dropdown.border": "#737aa2",
+    "tab.activeBorder": "#00000000",
+    "tab.unfocusedActiveBorder": "#00000000",
+    "tab.activeBorderTop": "#00000000",
+    "tab.unfocusedActiveBorderTop": "#00000000"
   },
   "tokenColors": [
     {
