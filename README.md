@@ -1,40 +1,68 @@
 # Tokyo Midnight
 
-一款基于 Tokyo Night Dark 的 VS Code 深色主题，在蓝紫色配色的基础上加入更清晰的面板与菜单边框。
+一套基于 Tokyo Night Dark 的深色主题。VS Code 版本在蓝紫色配色基础上加入更清晰的面板与菜单边框；Zed 版本沿用已安装 Tokyo Night Dark 插件的配色，并参考 nvim-nightfox 叠加分层边框。本仓库同时维护两个编辑器插件。
 
 ![Tokyo Midnight 预览](assets/preview.png)
 
-## 主题
+## 主题变体
 
 - `tokyo midnight`：默认版本，保留斜体样式。
-- `tokyo midnight (no italics)`：移除斜体样式，适合偏好纯正文字的代码编辑器配置。
+- `tokyo midnight (no italics)`：移除斜体样式，适合偏好纯正文字的编辑器配置。
 
-## 安装
+## 仓库结构
 
-在项目根目录打包扩展：
+```text
+tokyo-midnight/
+├─ theme.json                    # 名称、版本、作者等共用元数据
+├─ styles/tokyo-midnight.json    # VS Code 样式基准（Tokyo Night + 自定义边框）
+├─ styles/zed-template.json      # Zed 样式基准（已安装插件的主题文件）
+├─ scripts/build-themes.mjs      # 生成两端主题、清单与打包附带文件
+├─ assets/preview.png            # 预览图
+├─ vscode/                       # VS Code 扩展目录
+├─ zed/                          # Zed 扩展目录
+└─ LICENSE.txt                   # MIT 许可证
+```
+
+`vscode/` 和 `zed/` 下的清单、主题文件均为生成产物；VS Code 样式改 `styles/tokyo-midnight.json`，Zed 样式改 `styles/zed-template.json`，再重新生成。
+
+## 生成
+
+需要 Node.js（使用内置的 `node:fs` 等模块，无第三方依赖）：
 
 ```bash
+node scripts/build-themes.mjs
+```
+
+该命令会：
+
+- 从基准生成两个 VS Code 主题文件及 `vscode/package.json`；
+- 将 `LICENSE.txt` 和预览图复制到 `vscode/`（供 vsce 打包）；
+- 从 `styles/zed-template.json` 生成 Zed 主题族（含两个变体）和 `zed/extension.toml`；默认变体在模板配色上叠加自定义边框，并按 VS Code 基准补齐斜体（含 LSP 行内类型推断提示），no-italic 变体仅去掉斜体。
+
+## VS Code
+
+在 `vscode/` 目录下打包：
+
+```bash
+cd vscode
 npx @vscode/vsce package
 ```
 
-然后在 VS Code 中安装生成的 `.vsix`，或执行：
+安装生成的 `.vsix`：
 
 ```bash
 code --install-extension tokyo-midnight-0.1.0.vsix
 ```
 
-也可以在 VS Code 的扩展视图中选择「Install from VSIX…」并手动选择该文件。
+使用 `Ctrl+K Ctrl+T`（macOS：`Cmd+K Cmd+T`）切换主题。详见 [vscode/README.md](vscode/README.md)。
 
-## 切换主题
+## Zed
 
-使用 `Ctrl+K Ctrl+T`（macOS：`Cmd+K Cmd+T`），然后选择 `tokyo midnight` 或 `tokyo midnight (no italics)`。
+在 Zed 扩展页面选择 **Install Dev Extension**，然后选中本仓库的 `zed/` 目录；安装后通过命令面板的 Theme 选择器切换主题。详见 [zed/README.md](zed/README.md)。
 
-## 仓库结构
+## 版本与发布
 
-- `package.json`：扩展清单与主题入口。
-- `themes/`：两套颜色主题定义。
-- `assets/preview.png`：主题预览图。
-- `LICENSE.txt`：MIT 许可证。
+版本号统一在 `theme.json` 中维护。若两端独立发版，可使用带前缀的 tag（如 `vscode-v0.2.0`、`zed-v0.1.0`）。Zed 官方扩展商店要求扩展仓库根目录包含 `extension.toml`；如需上架，可将 `zed/` 独立成仓。
 
 ## 许可证
 
