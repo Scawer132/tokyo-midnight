@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Generated VS Code extension packages
+*.vsix
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
