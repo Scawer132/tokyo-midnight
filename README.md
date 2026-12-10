@@ -1,6 +1,6 @@
 # Tokyo Midnight
 
-一套基于 Tokyo Night Dark 的深色主题。VS Code 版本在蓝紫色配色基础上加入更清晰的面板与菜单边框；Zed 版本沿用已安装 Tokyo Night Dark 插件的配色，提亮背景与菜单边框并参考 nvim-nightfox 叠加分层边框。本仓库同时维护两个编辑器插件。
+一套基于 Tokyo Night Dark 的深色主题。VS Code 版本在蓝紫色配色基础上加入更清晰的面板与菜单边框；Zed 版本沿用已安装 Tokyo Night Dark 插件的配色，面板与结构边框各自统一为单一颜色，并保留顶栏/状态栏区分及诊断语义色。本仓库同时维护两个编辑器插件。
 
 ![Tokyo Midnight 预览](assets/preview.png)
 
@@ -37,7 +37,7 @@ node scripts/build-themes.mjs
 
 - 从基准生成两个 VS Code 主题文件及 `vscode/package.json`；
 - 将 `LICENSE.txt` 和预览图复制到 `vscode/`（供 vsce 打包）；
-- 从 `styles/zed-template.json` 生成 Zed 主题族（含两个变体）和 `zed/extension.toml`；在模板配色上提亮背景与菜单边框、按 VS Code 基准补齐斜体（含 LSP 行内类型推断提示），no-italic 变体仅去掉斜体。背景与边框覆盖定义在 `scripts/build-themes.mjs` 的 `ZED_BACKGROUND_OVERRIDES` 与 `ZED_BORDER_OVERRIDES`。
+- 从 `styles/zed-template.json` 生成 Zed 主题族（含两个变体）和 `zed/extension.toml`；在模板配色上统一面板背景与结构边框、按 VS Code 基准补齐斜体（含 LSP 行内类型推断提示），no-italic 变体仅去掉斜体。背景与边框覆盖定义在 `scripts/build-themes.mjs` 的 `ZED_BACKGROUND_OVERRIDES` 与 `ZED_BORDER_OVERRIDES`。
 
 ## VS Code
 

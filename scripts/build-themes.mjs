@@ -17,49 +17,47 @@ const meta = JSON.parse(readText('theme.json'));
 const baseline = JSON.parse(readText(meta.baseline));
 const zedTemplate = JSON.parse(readText(meta.zed.baseline));
 
-// 背景提亮：编辑区用 #14141b（VS Code 的 input.background / dropdown.background），
-// 面板/侧栏等外围区域用 #101014（VS Code 的 notifications.background / peekViewTitle.background），
-// 保留编辑区比外围亮一档的层次关系。
+// 面板配色统一：除顶部标题栏与底部状态栏保留 #101014 作为上下边框外，
+// 其余面板与编辑区统一为 #14141b（VS Code 的 input.background / dropdown.background）。
 const ZED_BACKGROUND_OVERRIDES = {
   background: '#14141b',
   'editor.background': '#14141b',
   'editor.gutter.background': '#14141b',
-  'surface.background': '#101014',
-  'panel.background': '#101014',
-  'elevated_surface.background': '#101014',
+  'surface.background': '#14141b',
+  'panel.background': '#14141b',
+  'elevated_surface.background': '#14141b',
+  'tab_bar.background': '#14141b',
+  'terminal.background': '#14141b',
+  'tab.active_background': '#14141b',
+  'tab.inactive_background': '#14141b',
+  'editor.subheader.background': '#14141b',
+  'editor.document_highlight.bracket_background': '#14141b',
+  'toolbar.background': '#14141b',
+  'error.background': '#14141b',
+  'warning.background': '#14141b',
+  'info.background': '#14141b',
+  'hint.background': '#14141b',
+  'success.background': '#14141b',
+  'created.background': '#14141b',
+  'deleted.background': '#14141b',
   'title_bar.background': '#101014',
-  'tab_bar.background': '#101014',
   'status_bar.background': '#101014',
-  'terminal.background': '#101014',
-  'tab.active_background': '#101014',
-  'tab.inactive_background': '#101014',
-  'editor.subheader.background': '#101014',
-  'editor.document_highlight.bracket_background': '#101014',
-  'toolbar.background': '#101014',
-  'error.background': '#101014',
-  'warning.background': '#101014',
-  'info.background': '#101014',
-  'hint.background': '#101014',
-  'success.background': '#101014',
-  'created.background': '#101014',
-  'deleted.background': '#101014',
 };
 
-// 参考 nvim-nightfox 的分层边框结构，并按 VS Code 基准提亮菜单/浮层边框。
-// Zed 没有独立的 menu.border，通用 border 会用于命令面板、上下文菜单、补全菜单等浮层；
-// #737aa2 对应 VS Code 的 menu.border / dropdown.border / widget.border，
-// focused 用同色系更亮的强调色，transparent 用于隐藏标签激活指示线。
+// 结构边框统一为 #737aa2（VS Code 的 menu.border / dropdown.border / widget.border）。
+// 诊断与 Git 状态边框（error.border 等）保留模板语义色，不做统一。
+// border.transparent 保持透明以隐藏标签激活指示线。
 const ZED_BORDER_OVERRIDES = {
   border: '#737aa2',
-  'border.disabled': '#101014',
-  'border.focused': '#7aa2f7',
+  'border.disabled': '#737aa2',
+  'border.focused': '#737aa2',
   'border.selected': '#737aa2',
   'border.transparent': '#0a0a0d00',
-  'border.variant': '#3b4261',
-  'panel.focused_border': '#737aa2FF',
-  'pane.focused_border': '#545c7e',
-  'pane_group.border': '#363b54',
-  'drop_target.border': '#7aa2f7',
+  'border.variant': '#737aa2',
+  'panel.focused_border': '#737aa2',
+  'pane.focused_border': '#737aa2',
+  'pane_group.border': '#737aa2',
+  'drop_target.border': '#737aa2',
 };
 
 // Zed 的 Markdown 高亮依赖这些捕获名；模板只覆盖代码类捕获，需按 VS Code 基准补齐。
