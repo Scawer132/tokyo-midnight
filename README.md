@@ -2,7 +2,11 @@
 
 一套基于 Tokyo Night Dark 的深色主题。VS Code 版本在蓝紫色配色基础上加入更清晰的面板与菜单边框；Zed 版本沿用已安装 Tokyo Night Dark 插件的语法配色，面板背景与结构边框另行统一，并保留顶栏/状态栏区分及诊断语义色。本仓库同时维护两个编辑器插件。
 
-![Tokyo Midnight 预览](assets/preview.png)
+| VS Code | Zed |
+| --- | --- |
+| ![Tokyo Midnight 预览](assets/preview-vscode.png) | ![Tokyo Midnight 预览](assets/preview-zed.png) |
+
+
 
 ## 主题变体
 
