@@ -1,0 +1,40 @@
+{
+  "name": "tokyo-midnight",
+  "displayName": "tokyo midnight",
+  "description": "Tokyo Night Dark with custom borders",
+  "version": "0.1.0",
+  "publisher": "local",
+  "author": "kito0",
+  "maintainers": [
+    "kito0 <drewshah0@gmail.com>"
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/Scawer132/vscode-tokyo-midnight.git",
+  "baseline": "styles/tokyo-midnight.json",
+  "vscode": {
+    "engines": {
+      "vscode": "^1.67.0"
+    },
+    "categories": [
+      "Themes"
+    ],
+    "variants": [
+      {
+        "label": "tokyo midnight",
+        "file": "tokyo-midnight-color-theme.json",
+        "italic": true
+      },
+      {
+        "label": "tokyo midnight (no italics)",
+        "file": "tokyo-midnight-no-italic-color-theme.json",
+        "italic": false
+      }
+    ]
+  },
+  "zed": {
+    "id": "tokyo-midnight",
+    "displayName": "Tokyo Midnight",
+    "schemaVersion": 1,
+    "baseline": "styles/zed-template.json"
+  }
+}
