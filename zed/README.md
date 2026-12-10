@@ -15,7 +15,7 @@
 
 安装后通过命令面板的 Theme 选择器切换。
 
-背景提亮保持编辑区比面板/侧栏亮一档：编辑区 `#14141b`，面板、侧栏、终端、标签栏、状态栏等 `#101014`。菜单/浮层通用边框为 `#737aa2`（VS Code 的 `menu.border` / `dropdown.border` / `widget.border`），聚焦态 `#7aa2f7`；Zed 没有独立的菜单边框键，这些值通过通用 `border` 作用于命令面板、上下文菜单、补全菜单等浮层。
+背景提亮保持编辑区比面板/侧栏亮一档：编辑区 `#14141b`，面板、侧栏、终端、标签栏、状态栏、工具栏及诊断浮层等 `#101014`。菜单/浮层通用边框为 `#737aa2`（VS Code 的 `menu.border` / `dropdown.border` / `widget.border`），聚焦态 `#7aa2f7`；Zed 没有独立的菜单边框键，这些值通过通用 `border` 作用于命令面板、上下文菜单、补全菜单等浮层。
 
 Zed 的语法捕获比 VS Code 的作用域粗：控制流/存储修饰符等落在通用 `keyword`，Vue 属性/装饰器落在 `attribute`，函数实参落在 `parameter` / `variable.parameter`；这些键均会按 VS Code 基准显示为斜体。`no italics` 变体会移除斜体但保留配色。
 
