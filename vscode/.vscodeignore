@@ -1,0 +1,4 @@
+.vscodeignore
+**/.DS_Store
+**/Thumbs.db
+*.vsix
