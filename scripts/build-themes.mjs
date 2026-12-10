@@ -17,20 +17,34 @@ const meta = JSON.parse(readText('theme.json'));
 const baseline = JSON.parse(readText(meta.baseline));
 const zedTemplate = JSON.parse(readText(meta.zed.baseline));
 
-// 对比试验：只提亮编辑区，面板/侧栏/终端等保持模板原样，便于观察背景亮度差异。
-// #14141b 取自 VS Code 基准的 input.background / dropdown.background。
+// 背景提亮：编辑区用 #14141b（VS Code 的 input.background / dropdown.background），
+// 面板/侧栏等外围区域用 #101014（VS Code 的 notifications.background / peekViewTitle.background），
+// 保留编辑区比外围亮一档的层次关系。
 const ZED_BACKGROUND_OVERRIDES = {
   background: '#14141b',
   'editor.background': '#14141b',
   'editor.gutter.background': '#14141b',
+  'surface.background': '#101014',
+  'panel.background': '#101014',
+  'elevated_surface.background': '#101014',
+  'title_bar.background': '#101014',
+  'tab_bar.background': '#101014',
+  'status_bar.background': '#101014',
+  'terminal.background': '#101014',
+  'tab.active_background': '#101014',
+  'tab.inactive_background': '#101014',
+  'editor.subheader.background': '#101014',
+  'editor.document_highlight.bracket_background': '#101014',
 };
 
-// 参考 nvim-nightfox 的分层边框结构，色值取自项目已有的 Tokyo Night 调色板。
-// 通用边框保持低调，focused/selected 逐级提亮；transparent 用于隐藏标签激活指示线。
+// 参考 nvim-nightfox 的分层边框结构，并按 VS Code 基准提亮菜单/浮层边框。
+// Zed 没有独立的 menu.border，通用 border 会用于命令面板、上下文菜单、补全菜单等浮层；
+// #737aa2 对应 VS Code 的 menu.border / dropdown.border / widget.border，
+// focused 用同色系更亮的强调色，transparent 用于隐藏标签激活指示线。
 const ZED_BORDER_OVERRIDES = {
-  border: '#363b54E3',
+  border: '#737aa2',
   'border.disabled': '#101014',
-  'border.focused': '#545c7e',
+  'border.focused': '#7aa2f7',
   'border.selected': '#737aa2',
   'border.transparent': '#0a0a0d00',
   'border.variant': '#3b4261',
