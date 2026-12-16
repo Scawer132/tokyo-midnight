@@ -340,12 +340,18 @@
   },
   "tokenColors": [
     {
-      "name": "Italics - Comments, Storage, Keyword Flow, Vue attributes, Decorators",
+      "name": "Italics - Comments, Storage, Keyword Flow, Preprocessor, Vue attributes, Decorators",
       "scope": [
         "comment",
         "meta.var.expr storage.type",
         "keyword.control.flow",
         "keyword.control.return",
+        "keyword.control.directive",
+        "keyword.preprocessor",
+        "keyword.control.at-rule.mixin",
+        "keyword.control.at-rule.include",
+        "keyword.control.at-rule.extend",
+        "keyword.control.at-rule.function",
         "meta.directive.vue punctuation.separator.key-value.html",
         "meta.directive.vue entity.other.attribute-name.html",
         "tag.decorator.js entity.name.tag.js",

@@ -244,6 +244,15 @@
             "color": "#5a638c",
             "font_style": "italic"
           },
+          "keyword.preproc": {
+            "font_style": "italic"
+          },
+          "keyword.preprocessor": {
+            "font_style": "italic"
+          },
+          "preproc": {
+            "font_style": "italic"
+          },
           "attribute": {
             "color": "#bb9af7",
             "font_style": "italic"
@@ -492,6 +501,9 @@
           "comment.doc": {
             "color": "#5a638c"
           },
+          "keyword.preproc": {},
+          "keyword.preprocessor": {},
+          "preproc": {},
           "attribute": {
             "color": "#bb9af7"
           },
