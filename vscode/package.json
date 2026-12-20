@@ -26,6 +26,16 @@
         "label": "tokyo midnight (no italics)",
         "uiTheme": "vs-dark",
         "path": "./themes/tokyo-midnight-no-italic-color-theme.json"
+      },
+      {
+        "label": "moonlight night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonlight-night-color-theme.json"
+      },
+      {
+        "label": "moonlight night (no italics)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/moonlight-night-no-italic-color-theme.json"
       }
     ]
   }

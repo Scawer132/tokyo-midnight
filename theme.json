@@ -29,6 +29,24 @@
     },
     "categories": [
       "Themes"
+    ],
+    "extraThemes": [
+      {
+        "baseline": "styles/moonlight-night.json",
+        "italicFrom": "styles/tokyo-midnight.json",
+        "variants": [
+          {
+            "label": "moonlight night",
+            "file": "moonlight-night-color-theme.json",
+            "italic": true
+          },
+          {
+            "label": "moonlight night (no italics)",
+            "file": "moonlight-night-no-italic-color-theme.json",
+            "italic": false
+          }
+        ]
+      }
     ]
   },
   "zed": {
