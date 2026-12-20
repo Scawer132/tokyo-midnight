@@ -1,6 +1,6 @@
 # Tokyo Midnight
 
-一套基于 Tokyo Night Dark 的深色主题。VS Code 版本在蓝紫色配色基础上加入更清晰的面板与菜单边框，并额外提供界面配色沿用 Moonlight Night、代码语法着色采用 Catppuccin Mocha 方案的变体；Zed 版本沿用已安装 Tokyo Night Dark 插件的语法配色，面板背景与结构边框另行统一，并保留顶栏/状态栏区分及诊断语义色。本仓库同时维护两个编辑器插件。
+一套基于 Tokyo Night Dark 的深色主题。VS Code 版本在蓝紫色配色基础上加入更清晰的面板与菜单边框，并额外提供背景沿用 Moonlight Night、界面其余配色与代码语法着色采用 Catppuccin Mocha 方案的变体；Zed 版本沿用已安装 Tokyo Night Dark 插件的语法配色，面板背景与结构边框另行统一，并保留顶栏/状态栏区分及诊断语义色。本仓库同时维护两个编辑器插件。
 
 | Tokyo Midnight · VS Code | Tokyo Midnight · Zed | Moonlight Night · VS Code |
 | --- | --- | --- |
@@ -12,7 +12,7 @@
 
 - `tokyo midnight`：默认版本，保留斜体样式。
 - `tokyo midnight (no italics)`：移除斜体样式，适合偏好纯正文字的编辑器配置。
-- `moonlight night`：VS Code 专属，界面配色沿用 Moonlight Night 方案，代码着色（`tokenColors`、`semanticTokenColors`、`semanticHighlighting`）采用 Catppuccin Mocha 方案，并复用 `tokyo midnight` 的全部 VS Code 斜体规则。
+- `moonlight night`：VS Code 专属，界面与代码着色除深色背景外均参照 Catppuccin Mocha 调色板（语法 `tokenColors`、`semanticTokenColors`、`semanticHighlighting` 与界面前景/强调色均取 Catppuccin Mocha 对应键值，缺失键按该调色板映射），背景保留 Moonlight Night 的深色底面，并复用 `tokyo midnight` 的全部 VS Code 斜体规则。
 - `moonlight night (no italics)`：VS Code 专属，移除斜体样式。
 
 `moonlight night` 推荐搭配 [`assets/background/SunsetForest.jpg`](assets/background/SunsetForest.jpg) 作为编辑器背景图，上方预览图即使用该背景的效果。VS Code 原生主题不支持设置背景图，可在安装 Background 等背景插件后加载这张图片。
@@ -23,7 +23,7 @@
 tokyo-midnight/
 ├─ theme.json                    # 名称、版本、作者、变体等共用元数据
 ├─ styles/tokyo-midnight.json    # VS Code 样式基准（Tokyo Night + 自定义边框，同时提供斜体规则）
-├─ styles/moonlight-night.json   # VS Code Moonlight Night 基准（Moonlight Night 界面配色 + Catppuccin Mocha 代码着色）
+├─ styles/moonlight-night.json   # VS Code Moonlight Night 基准（Moonlight Night 深色背景 + 其余 Catppuccin Mocha 配色）
 ├─ styles/zed-template.json      # Zed 样式基准（已安装插件的主题文件）
 ├─ styles/zed-overrides.json     # Zed 背景/边框/语法覆盖
 ├─ scripts/build-moonlight-night.mjs # 基于本地色版生成 Moonlight Night 主题
@@ -38,7 +38,7 @@ tokyo-midnight/
 └─ LICENSE.txt                   # MIT 许可证
 ```
 
-`vscode/` 和 `zed/` 下的清单、主题文件均为生成产物，两端 README 由人工维护。VS Code 默认样式改 `styles/tokyo-midnight.json`。Moonlight Night 的色版（界面配色 + Catppuccin Mocha 代码着色）位于 `styles/moonlight-night.json`，与 `styles/tokyo-midnight.json` 一样独立维护、不依赖已安装扩展；其斜体规则在生成时从 `styles/tokyo-midnight.json` 中提取，仅应用 `fontStyle` 并保留自身代码配色。Zed 模板配色改 `styles/zed-template.json`，统一背景/边框与语法补齐改 `styles/zed-overrides.json`，再重新生成。
+`vscode/` 和 `zed/` 下的清单、主题文件均为生成产物，两端 README 由人工维护。VS Code 默认样式改 `styles/tokyo-midnight.json`。Moonlight Night 的色版（保留 Moonlight Night 深色背景，其余界面配色与代码着色取 Catppuccin Mocha 调色板）位于 `styles/moonlight-night.json`，与 `styles/tokyo-midnight.json` 一样独立维护、不依赖已安装扩展；其斜体规则在生成时从 `styles/tokyo-midnight.json` 中提取，仅应用 `fontStyle` 并保留自身代码配色。Zed 模板配色改 `styles/zed-template.json`，统一背景/边框与语法补齐改 `styles/zed-overrides.json`，再重新生成。
 
 ## 生成
 
