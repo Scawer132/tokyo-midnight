@@ -77,8 +77,10 @@ writeJson('vscode/package.json', {
 
 // 3. VS Code 打包所需的共用文件
 fs.copyFileSync(path.join(ROOT, 'LICENSE.txt'), path.join(ROOT, 'vscode', 'LICENSE.txt'));
-fs.mkdirSync(path.join(ROOT, 'vscode', 'assets'), { recursive: true });
-fs.copyFileSync(path.join(ROOT, 'assets', 'preview.png'), path.join(ROOT, 'vscode', 'assets', 'preview.png'));
+fs.mkdirSync(path.join(ROOT, 'vscode', 'assets', 'background'), { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'assets', 'tokyo-midnight-preview-vscode.png'), path.join(ROOT, 'vscode', 'assets', 'preview.png'));
+fs.copyFileSync(path.join(ROOT, 'assets', 'moonlight-night-preview-vscode.png'), path.join(ROOT, 'vscode', 'assets', 'moonlight-night-preview.png'));
+fs.copyFileSync(path.join(ROOT, 'assets', 'background', 'SunsetForest.jpg'), path.join(ROOT, 'vscode', 'assets', 'background', 'SunsetForest.jpg'));
 
 // 4. Zed 主题族：沿用已安装插件的配色，补齐 Markdown/斜体并叠加自定义边框，按变体派生斜体/非斜体版本。
 const [zedBase] = zedTemplate.themes;
